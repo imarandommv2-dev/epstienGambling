@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donut SMP Gambling | imarandomv2</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg></span>
+                <span class="logo-text">Donut<span>Gamble</span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-game="home">
+                        <span class="icon"></span> Home
+                    </li>
+                    <li data-game="mines">
+                        <span class="icon"></span> Mines
+                    </li>
+                    <li data-game="crash">
+                        <span class="icon"></span> Crash
+                    </li>
+                    <li data-game="hilo">
+                        <span class="icon"></span> HiLo
+                    </li>
+                    <li data-game="coinflip">
+                        <span class="icon"></span> Coin Flip
+                    </li>
+                    <li data-game="blackjack">
+                        <span class="icon"></span> Blackjack
+                    </li>
+                    <li data-game="keno">
+                        <span class="icon"></span> Keno
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="admin-toggle" class="btn-secondary">Admin Panel</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search games...">
+                </div>
+                <div class="wallet-controls">
+                    <div class="balance-display">
+                        <span class="token-icon"></span>
+                        <span id="user-balance">0.00</span>
+                    </div>
+                    <button id="deposit-btn" class="btn-primary">Deposit</button>
+                </div>
+            </header>
+
+            <section id="game-view" class="game-container">
+                <!-- Dynamic Game Content Loads Here -->
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div id="deposit-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2>Deposit Tokens</h2>
+                <div class="deposit-info">
+                    <p>Every <strong>100,000 Donut SMP Cash</strong> = <strong>1 Token</strong></p>
+                    <div class="instruction-box">
+                        <p>Pay to: <code class="highlight">/pay imarandomv2 [amount]</code></p>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Amount paid (Donut SMP Cash):</label>
+                    <input type="number" id="deposit-amount" placeholder="e.g. 500000">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary close-modal">Cancel</button>
+                    <button id="confirm-deposit" class="btn-primary">Submit for Approval</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-modal" class="modal-overlay hidden">
+            <div class="modal-content admin-content">
+                <h2>Admin Approvals</h2>
+                <div id="pending-list" class="pending-list">
+                    <!-- Pending deposits list -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary close-modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
